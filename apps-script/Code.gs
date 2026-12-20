@@ -21,7 +21,7 @@
  *  4. Select the `setup` function and click Run. Authorise it.
  *     A Google Sheet named "Sandaru & Bhashi Homecoming Guest List" is created with
  *     Guests, BrideGuests and Settings tabs; its ID is stored in
- *     Script Properties. 
+ *     Script Properties.
  *  5. Deploy > New deployment > type "Web app".
  *       - Description:     Wedding API
  *       - Execute as:      Me
@@ -51,11 +51,11 @@ var SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 
 // Groom-side admin account. Used by setup() the very first time only.
 var DEFAULT_ADMIN_USERNAME = 'admin';
-var DEFAULT_ADMIN_PASSWORD = 'admin@#65610';
+var DEFAULT_ADMIN_PASSWORD = 'CHANGE-ME-groom-password';
 
 // Bride-side admin account. Used by setup() the very first time only.
 var DEFAULT_BRIDE_ADMIN_USERNAME = 'bhashi';
-var DEFAULT_BRIDE_ADMIN_PASSWORD = 'admin@#65610';
+var DEFAULT_BRIDE_ADMIN_PASSWORD = 'CHANGE-ME-bride-password';
 
 // Used by resetAdminCredentials() when you run it from the editor.
 var NEW_ADMIN_USERNAME = 'admin';
