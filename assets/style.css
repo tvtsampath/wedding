@@ -1238,3 +1238,70 @@ body.lightbox-open { overflow: hidden; }
   .heart-rain { display: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* =========================================================
+   RED & GOLD THEME (subtle overrides)
+   Delete this block to return to the original ivory/sage look.
+   ========================================================= */
+:root {
+  --ivory: #fbf2ea;
+  --cream: #f4e2d6;
+  --paper: #fffaf5;
+  --ink: #4a2c2e;
+  --muted: #8a6a66;
+  --gold: #b8914e;
+  --gold-soft: #d8b977;
+  --gold-deep: #8d6a2c;
+  --red: #8c1d2f;
+  --red-deep: #6a1221;
+  --red-soft: #d9a1a8;
+  --line: rgba(184, 145, 78, 0.42);
+}
+body {
+  background-image:
+    radial-gradient(900px 520px at 10% -8%, rgba(140, 29, 47, 0.16), transparent 62%),
+    radial-gradient(800px 520px at 94% 6%, rgba(216, 185, 119, 0.28), transparent 62%),
+    radial-gradient(760px 620px at 50% 108%, rgba(140, 29, 47, 0.13), transparent 60%);
+}
+.intro {
+  background-image:
+    radial-gradient(700px 520px at 18% 8%, rgba(140, 29, 47, 0.20), transparent 62%),
+    radial-gradient(700px 520px at 84% 90%, rgba(216, 185, 119, 0.34), transparent 62%);
+}
+.seal {
+  color: #f6dfa6;
+  border-color: var(--gold-soft);
+  background: radial-gradient(circle at 35% 30%, #b02a3f, #7a1424 72%);
+  box-shadow: 0 10px 30px rgba(106, 18, 33, 0.35), inset 0 0 0 3px rgba(216, 185, 119, 0.35);
+}
+.env-back {
+  border-color: rgba(216, 185, 119, 0.65);
+  background:
+    linear-gradient(180deg, #7a1424 0%, #8e1a2c 36%, transparent 36%),
+    linear-gradient(160deg, #9a1f31, #6f1120);
+  box-shadow: 0 24px 46px rgba(90, 15, 28, 0.35), inset 0 0 0 6px rgba(216, 185, 119, 0.2);
+}
+.env-front {
+  border-color: rgba(216, 185, 119, 0.65);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 26%),
+    linear-gradient(160deg, #a02235, #76121f);
+}
+.env-flap, .env-mouth {
+  border-color: rgba(216, 185, 119, 0.7);
+  background: linear-gradient(180deg, #9d2033, #861828 72%);
+}
+.env-letter-brand { color: var(--red); }
+.btn-solid, .btn-seal {
+  background: var(--red);
+  color: #fbe9bd;
+  border-color: var(--gold);
+}
+.btn-solid:hover, .btn-seal:hover {
+  background: var(--red-deep);
+  border-color: var(--gold-soft);
+  box-shadow: 0 12px 26px rgba(106, 18, 33, 0.3);
+}
+.btn-outline { color: var(--red); border-color: var(--gold); }
+.btn-outline:hover { background: var(--red); border-color: var(--red); color: #fbe9bd; }
+.intro-names, .names, .script-name { color: var(--red); }
