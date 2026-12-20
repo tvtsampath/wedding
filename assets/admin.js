@@ -93,8 +93,8 @@
     var link = buildLink(guest.slug);
     var text =
       "Dear " + guest.display + ",\n\n" +
-      "You are warmly invited to the wedding of Bhashi & Sandaru.\n" +
-      "Friday, 15 January 2027 · Rozella Banquets, Rozella Station Road.\n\n" +
+      "You are warmly invited to the homecoming of Sandaru & Bhashi.\n" +
+      "Sunday, 17 January 2027 · Rozella Banquets, Rozella Station Road.\n\n" +
       "View your personal invitation:\n" + link;
     var num = waNumber(guest.phone);
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);

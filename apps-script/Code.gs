@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  Bhashi & Sandaru — Wedding Guest API (Google Apps Script)
+ *  Sandaru & Bhashi — Wedding Guest API (Google Apps Script)
  * ============================================================
  *
  *  What this does
@@ -19,7 +19,7 @@
  *  2. Delete the default code, paste this whole file, then save.
  *  3. Change the DEFAULT_* credentials below (groom + bride).
  *  4. Select the `setup` function and click Run. Authorise it.
- *     A Google Sheet named "Bhashi & Sandaru Wedding Guest List" is created with
+ *     A Google Sheet named "Sandaru & Bhashi Homecoming Guest List" is created with
  *     Guests, BrideGuests and Settings tabs; its ID is stored in
  *     Script Properties.
  *  5. Deploy > New deployment > type "Web app".
@@ -42,7 +42,7 @@
 
 /* ----------------------- Configuration ----------------------- */
 
-var SPREADSHEET_NAME = 'Bhashi & Sandaru Wedding Guest List';
+var SPREADSHEET_NAME = 'Sandaru & Bhashi Homecoming Guest List';
 var GUESTS_SHEET = 'Guests';
 var BRIDE_GUESTS_SHEET = 'BrideGuests';
 var SETTINGS_SHEET = 'Settings';

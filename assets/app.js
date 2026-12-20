@@ -1,15 +1,13 @@
 /* =========================================================
-   Bhashi & Sandaru — Wedding Invitation
+   Sandaru & Bhashi — Wedding Invitation
    Interactions: intro, language switch (EN / Sinhala),
-   guest personalisation, countdown, calendar file,
+   guest personalisation, calendar file,
    WhatsApp RSVP, scroll reveals, heart rain.
    ========================================================= */
 
 (function () {
   "use strict";
-
-  var WEDDING_ISO = "2027-01-15T10:00:00+05:30";
-  var RSVP_WHATSAPP = "94787483062"; // Bhashi & Sandaru — RSVP number
+  var RSVP_WHATSAPP = "94787483062"; // Sandaru & Bhashi — RSVP number
   var API_URL = String((window.DM_CONFIG && window.DM_CONFIG.API_URL) || "").trim();
 
   /* ---------- Translations ---------- */
@@ -20,42 +18,22 @@
       introTogether: "Together with our families",
       openInvite: "Open Invitation",
       tapSeal: "Tap to break the seal",
-      heroEyebrow: "The Wedding Celebration of",
-      heroDate: "Friday · 15 January 2027",
+      heroEyebrow: "The Homecoming of",
+      heroDate: "Sunday · 17 January 2027",
       heroPlace: "Rozella Banquets · Rozella Station Road",
       guestLine: "You are warmly invited to share in our joy.",
       navAria: "Invitation sections",
       navHome: "Home",
       navInvitation: "Invitation",
-      navDetails: "Details",
       navVenue: "Venue",
       navRsvp: "RSVP",
-      countLabel: "Counting the days",
-      countTitle: "We are getting married",
-      days: "Days",
-      hours: "Hours",
-      minutes: "Minutes",
-      seconds: "Seconds",
-      countNote: "Until Friday, 15 January 2027",
-      countToday: "Today is the day — we cannot wait to celebrate with you!",
       togetherParents: "Together with their parents",
-      inviteText: "warmly request the honour of your presence<br />to celebrate their wedding on",
-      weddingDate: "Friday, 15 January 2027",
-      weddingTime: "10.00 AM onwards",
+      inviteText: "warmly request the honour of your presence<br />to celebrate their homecoming on",
+      weddingDate: "Sunday, 17 January 2027",
+      weddingTime: "10.00 AM – 3.00 PM",
       weddingVenue: "Rozella Banquets<br />Rozella Station Road",
-      poruwa: "Poruwa ceremony at 10.07 AM",
-      detailsLabel: "The Celebration",
-      detailsTitle: "Order of the day",
-      monday: "Friday",
-      dateShort: "15 January 2027",
-      detail1Text: "The wedding celebration begins with the reception at 10.00 AM.",
-      poruwaTitle: "Poruwa Ceremony",
-      detail2Text: "The traditional Poruwa ceremony will begin at 10.07 AM.",
-      lunchTitle: "Reception",
-      lunchText: "Guests are welcomed at Rozella Banquets from 10.00 AM.",
       venueKicker: "The Venue",
       venueName: "Rozella Banquets",
-      detail3Text: "Rozella Station Road. We look forward to celebrating with you there.",
       addCalendar: "Add to Calendar",
       openMaps: "Open in Maps",
       venueLabel: "Where we celebrate",
@@ -74,15 +52,15 @@
       sendRsvp: "Send reply via WhatsApp",
       formNote: "Your reply will open in WhatsApp so you can send it directly to us.",
       rsvpContact: "RSVP & Contact",
-      personBoth: "Bhashi & Sandaru",
+      personBoth: "Sandaru & Bhashi",
       waBoth: "WhatsApp us",
       saveDate: "Save the date",
       sealed: "Sealed with love.",
-      scrollAria: "Scroll to countdown",
+      scrollAria: "Scroll to invitation",
       langAria: "Language",
       musicMute: "Mute music",
       musicPlay: "Play music",
-      pageTitle: "Bhashi & Sandaru · Wedding Invitation"
+      pageTitle: "Sandaru & Bhashi · Homecoming Invitation"
     },
     si: {
       bride: "භාෂි",
@@ -90,42 +68,22 @@
       introTogether: "අපගේ පවුල් සමඟ",
       openInvite: "ආරාධනය විවෘත කරන්න",
       tapSeal: "මුද්‍රාව බිඳීමට තට්ටු කරන්න",
-      heroEyebrow: "විවාහ මංගලෝත්සවය",
-      heroDate: "සිකුරාදා · 2027 ජනවාරි 15",
+      heroEyebrow: "ගෙදරට පැමිණීමේ මංගල්‍යය",
+      heroDate: "ඉරිදා · 2027 ජනවාරි 17",
       heroPlace: "රොසෙල්ලා බැන්ක්වෙට්ස් · රොසෙල්ලා ස්ටේෂන් පාර",
       guestLine: "අපගේ සතුටට ඔබත් සහභාගී වන ලෙස ආදරයෙන් ආරාධනා කරමු.",
       navAria: "ආරාධනා කොටස්",
       navHome: "මුල් පිටුව",
       navInvitation: "ආරාධනය",
-      navDetails: "විස්තර",
       navVenue: "ස්ථානය",
       navRsvp: "පිළිතුරු",
-      countLabel: "දින ගණන් කරමින්",
-      countTitle: "අපි විවාහ වෙමු",
-      days: "දින",
-      hours: "පැය",
-      minutes: "මිනිත්තු",
-      seconds: "තත්පර",
-      countNote: "2027 ජනවාරි 15 සිකුරාදා දක්වා",
-      countToday: "අද එම දිනයයි — ඔබ සමඟ සමරන්න අපි බලා සිටිමු!",
       togetherParents: "ඔවුන්ගේ දෙමාපියන් සමඟ",
-      inviteText: "ඔබගේ සහභාගීත්වය ඇතිව අපගේ විවාහ මංගල්‍යය<br />සමරන ලෙස ඉතා ගෞරවයෙන් ඉල්ලා සිටිමු",
-      weddingDate: "සිකුරාදා, 2027 ජනවාරි 15",
-      weddingTime: "පෙ.ව. 10.00 සිට",
+      inviteText: "ඔබගේ සහභාගීත්වය ඇතිව අපගේ ගෙදරට පැමිණීමේ මංගල්‍යය<br />සමරන ලෙස ඉතා ගෞරවයෙන් ඉල්ලා සිටිමු",
+      weddingDate: "ඉරිදා, 2027 ජනවාරි 17",
+      weddingTime: "පෙ.ව. 10.00 සිට ප.ව. 3.00 දක්වා",
       weddingVenue: "රොසෙල්ලා බැන්ක්වෙට්ස්<br />රොසෙල්ලා ස්ටේෂන් පාර",
-      poruwa: "පොරුවා මංගල්‍යය පෙ.ව. 10.07 ට",
-      detailsLabel: "මංගලෝත්සවය",
-      detailsTitle: "දින වැඩසටහන",
-      monday: "සිකුරාදා",
-      dateShort: "2027 ජනවාරි 15",
-      detail1Text: "විවාහ මංගලෝත්සවය පෙ.ව. 10.00 ට පිළිගැනීමෙන් ආරම්භ වේ.",
-      poruwaTitle: "පොරුවා මංගල්‍යය",
-      detail2Text: "සාම්ප්‍රදායික පොරුවා මංගල්‍යය පෙ.ව. 10.07 ට ආරම්භ වේ.",
-      lunchTitle: "පිළිගැනීම",
-      lunchText: "අමුත්තන් පෙ.ව. 10.00 සිට රොසෙල්ලා බැන්ක්වෙට්ස් හිදී පිළිගනු ලැබේ.",
       venueKicker: "ස්ථානය",
       venueName: "රොසෙල්ලා බැන්ක්වෙට්ස්",
-      detail3Text: "රොසෙල්ලා ස්ටේෂන් පාර. ඔබ සමඟ එහිදී සමරන්න අපි බලා සිටිමු.",
       addCalendar: "දින දර්ශනයට එක් කරන්න",
       openMaps: "සිතියමේ විවෘත කරන්න",
       venueLabel: "අපි සමරන ස්ථානය",
@@ -144,15 +102,15 @@
       sendRsvp: "WhatsApp හරහා පිළිතුරු යවන්න",
       formNote: "ඔබගේ පිළිතුර WhatsApp හි විවෘත වන අතර, එය අපට සෘජුවම යැවිය හැක.",
       rsvpContact: "පිළිතුරු සහ සම්බන්ධතා",
-      personBoth: "භාෂි සහ සඳරු",
+      personBoth: "සඳරු සහ භාෂි",
       waBoth: "WhatsApp කරන්න",
       saveDate: "දිනය මතක තබාගන්න",
       sealed: "ආදරයෙන් මුද්‍රා තබන ලදී.",
-      scrollAria: "ගණන් කිරීමට පහළට අනුචලනය කරන්න",
+      scrollAria: "ආරාධනයට පහළට අනුචලනය කරන්න",
       langAria: "භාෂාව",
       musicMute: "සංගීතය නිහඬ කරන්න",
       musicPlay: "සංගීතය වාදනය කරන්න",
-      pageTitle: "භාෂි සහ සඳරු · විවාහ ආරාධනය"
+      pageTitle: "සඳරු සහ භාෂි · ගෙදරට පැමිණීමේ ආරාධනය"
     }
   };
 
@@ -180,11 +138,6 @@
   var greetingEl = document.getElementById("guestGreeting");
   var introGreetingEl = document.getElementById("introGuest");
   var nameInput = document.getElementById("rsvpName");
-  var daysEl = document.getElementById("days");
-  var hoursEl = document.getElementById("hours");
-  var minutesEl = document.getElementById("minutes");
-  var secondsEl = document.getElementById("seconds");
-  var noteEl = document.getElementById("countdownNote");
   var form = document.getElementById("rsvpForm");
 
   var calBtn = document.getElementById("addCalendar");
@@ -256,7 +209,6 @@
     document.title = t("pageTitle");
     if (typeof setMusicState === "function") setMusicState(musicPlaying);
     refreshGreeting();
-    refreshCountdownNote();
   }
 
   var langSwitch = document.getElementById("langSwitch");
@@ -455,52 +407,13 @@
     else lookupFromStatic(slug);
   }
 
-  /* ---------- Countdown ---------- */
-  var target = new Date(WEDDING_ISO).getTime();
-
-  function pad(n) { return String(n).padStart(2, "0"); }
-
-  function refreshCountdownNote() {
-    if (!noteEl) return;
-    var ended = (target - Date.now()) <= 0;
-    noteEl.textContent = ended ? t("countToday") : t("countNote");
-  }
-
-  function tick() {
-    var diff = target - Date.now();
-    if (diff <= 0) {
-      if (daysEl) {
-        daysEl.textContent = "00";
-        hoursEl.textContent = "00";
-        minutesEl.textContent = "00";
-        secondsEl.textContent = "00";
-      }
-      refreshCountdownNote();
-      return;
-    }
-    var sec = Math.floor(diff / 1000);
-    var d = Math.floor(sec / 86400);
-    var h = Math.floor((sec % 86400) / 3600);
-    var m = Math.floor((sec % 3600) / 60);
-    var s = sec % 60;
-    if (daysEl) {
-      daysEl.textContent = pad(d);
-      hoursEl.textContent = pad(h);
-      minutesEl.textContent = pad(m);
-      secondsEl.textContent = pad(s);
-    }
-    refreshCountdownNote();
-    window.setTimeout(tick, 1000);
-  }
-  tick();
-
   /* ---------- Add to calendar (.ics) ---------- */
   function buildIcs() {
     var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     return [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Bhashi and Sandaru//Wedding//EN",
+      "PRODID:-//Sandaru and Bhashi//Wedding//EN",
       "CALSCALE:GREGORIAN",
       "BEGIN:VTIMEZONE",
       "TZID:Asia/Colombo",
@@ -512,13 +425,13 @@
       "END:STANDARD",
       "END:VTIMEZONE",
       "BEGIN:VEVENT",
-      "UID:bhashi-sandaru-wedding-20270115@invitation",
+      "UID:sandaru-bhashi-homecoming-20270117@invitation",
       "DTSTAMP:" + stamp,
-      "DTSTART;TZID=Asia/Colombo:20270115T100000",
-      "DTEND;TZID=Asia/Colombo:20270115T150000",
-      "SUMMARY:Wedding of Bhashi & Sandaru",
+      "DTSTART;TZID=Asia/Colombo:20270117T100000",
+      "DTEND;TZID=Asia/Colombo:20270117T150000",
+      "SUMMARY:Homecoming of Sandaru & Bhashi",
       "LOCATION:Rozella Banquets\\, Rozella Station Road",
-      "DESCRIPTION:Together with their parents\\, Bhashi and Sandaru warmly request the honour of your presence. Reception at 10.00 AM. Poruwa ceremony at 10.07 AM. RSVP: 078 748 3062.",
+      "DESCRIPTION:Together with their parents\\, Sandaru and Bhashi warmly request the honour of your presence. Reception at 10.00 AM. RSVP: 078 748 3062.",
       "END:VEVENT",
       "END:VCALENDAR"
     ].join("\r\n");
@@ -530,7 +443,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "bhashi-sandaru-wedding.ics";
+      a.download = "sandaru-bhashi-homecoming.ics";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -552,14 +465,14 @@
       if (currentLang === "si") {
         message =
           "ආයුබෝවන්, මම " + name + ". " +
-          "භාෂි සහ සඳරු ගේ විවාහ මංගල්‍යයට මගේ ආරාධනය " +
+          "සඳරු සහ භාෂි ගේ ගෙදරට පැමිණීමේ මංගල්‍යයට මගේ ආරාධනය " +
           (attend === "joyfully accept" ? "සතුටින් පිළිගනිමි" : "කණගාටුවෙන් ප්‍රතික්ෂේප කරමි") +
-          ". 2027 ජනවාරි 15 සිකුරාදා, රොසෙල්ලා බැන්ක්වෙට්ස්, රොසෙල්ලා ස්ටේෂන් පාර.";
+          ". 2027 ජනවාරි 17 ඉරිදා, රොසෙල්ලා බැන්ක්වෙට්ස්, රොසෙල්ලා ස්ටේෂන් පාර.";
       } else {
         message =
           "Hello, this is " + name + ". " +
-          "I " + attend + " the invitation to the wedding of Bhashi & Sandaru " +
-          "on Friday, 15 January 2027 at Rozella Banquets, Rozella Station Road.";
+          "I " + attend + " the invitation to the homecoming of Sandaru & Bhashi " +
+          "on Sunday, 17 January 2027 at Rozella Banquets, Rozella Station Road.";
       }
 
       var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);

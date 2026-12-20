@@ -1,10 +1,10 @@
-# Bhashi & Sandaru — Digital Wedding Invitation
+# Sandaru & Bhashi — Digital Wedding Invitation
 
 A floral‑elegant, single‑page digital wedding card with:
 
 - Personalised guest greetings (each guest gets their own link)
-- Live countdown to the wedding
-- Wedding details, Poruwa ceremony time and venue map link
+- Homecoming date, time and venue
+- Homecoming details and venue map link
 - "Add to Calendar" button (downloads an `.ics` file)
 - WhatsApp RSVP form (opens a ready‑made message)
 - A **Guest Link Manager** admin page (username + password) backed by **Google Sheets + Google Apps Script**
@@ -23,7 +23,7 @@ admin-bhashi.html → bride's private Guest Link Manager (separate list + login)
 assets/
   config.js           → API URL + site address (edit this)
   style.css           → card styling (floral theme)
-  app.js              → countdown, personalisation, RSVP, calendar
+  app.js              → personalisation, RSVP, calendar
   admin.css           → admin page styling
   admin.js            → admin logic (talks to Apps Script)
 apps-script/
@@ -239,7 +239,7 @@ You can also test without a code using `?to=Mr.%20%26%20Mrs.%20Silva`.
 ## 5. WhatsApp RSVP
 
 - The reply button opens WhatsApp with the guest’s name and attendance choice
-  pre‑filled, addressed to **078 748 3062** (the number shared by Bhashi & Sandaru).
+  pre‑filled, addressed to **078 748 3062** (the number shared by Sandaru & Bhashi).
 - To change the number, edit this line in `assets/app.js`:
 
   ```js
@@ -258,7 +258,6 @@ You can also test without a code using `?to=Mr.%20%26%20Mrs.%20Silva`.
 | What | Where |
 |------|-------|
 | Couple names, date, venue, ceremony text | `index.html` |
-| Countdown date/time | `WEDDING_ISO` in `assets/app.js` (`2027-01-15T10:00:00+05:30`) |
 | Primary WhatsApp RSVP number | `RSVP_WHATSAPP` in `assets/app.js` |
 | Groom admin username / password | Apps Script backend (`resetAdminCredentials`) or **Account** panel in `admin.html` |
 | Bride admin username / password | Apps Script backend (`resetBrideCredentials`) or **Account** panel in `admin-bhashi.html` |
