@@ -96,7 +96,7 @@ The admin login, guest list and guest lookup all run through a free
 ### Step 2 — Run the setup function
 1. In the function dropdown (top toolbar), choose **setup**.
 2. Click **Run**. Approve the Google permissions when prompted.
-3. A new Google Sheet called **D&M Wedding Guest List** is created with three
+3. A new Google Sheet called **Sandaru & Bhashi Homecoming Guest List** is created with three
    tabs: `Guests` (groom's list), `BrideGuests` (bride's list) and `Settings`.
    Its ID is saved automatically.
    (Check **View → Logs** to see the Sheet URL and both admin usernames.)
@@ -239,11 +239,11 @@ You can also test without a code using `?to=Mr.%20%26%20Mrs.%20Silva`.
 ## 5. WhatsApp RSVP
 
 - The reply button opens WhatsApp with the guest’s name and attendance choice
-  pre‑filled, addressed to **078 748 3062** (the number shared by Sandaru & Bhashi).
+  pre‑filled, addressed to **070 594 9450** (the number shared by Sandaru & Bhashi).
 - To change the number, edit this line in `assets/app.js`:
 
   ```js
-  var RSVP_WHATSAPP = "94787483062";
+  var RSVP_WHATSAPP = "94705949450";
   ```
 
   Use the international format without `+`.

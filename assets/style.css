@@ -410,8 +410,9 @@ html[lang="si"] .footer-date { letter-spacing: 0.05em; }
 
 .env-letter-brand {
   font-family: var(--font-script);
-  font-size: clamp(1.8rem, 6.5vw, 2.6rem);
+  font-size: clamp(1.5rem, 5.6vw, 2.2rem);
   line-height: 1;
+  white-space: nowrap;
   color: var(--gold-deep);
 }
 .env-letter-blossom {

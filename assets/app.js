@@ -7,7 +7,7 @@
 
 (function () {
   "use strict";
-  var RSVP_WHATSAPP = "94787483062"; // Sandaru & Bhashi — RSVP number
+  var RSVP_WHATSAPP = "94705949450"; // Sandaru & Bhashi — RSVP number
   var API_URL = String((window.DM_CONFIG && window.DM_CONFIG.API_URL) || "").trim();
 
   /* ---------- Translations ---------- */
@@ -203,7 +203,7 @@
 
     var waLinks = document.querySelectorAll(".contact-wa a");
     if (waLinks.length >= 1) {
-      waLinks[0].href = "https://wa.me/94787483062?text=" + encodeURIComponent(waHello(t("personBoth")));
+      waLinks[0].href = "https://wa.me/94705949450?text=" + encodeURIComponent(waHello(t("personBoth")));
     }
 
     document.title = t("pageTitle");
@@ -431,7 +431,7 @@
       "DTEND;TZID=Asia/Colombo:20270117T150000",
       "SUMMARY:Homecoming of Sandaru & Bhashi",
       "LOCATION:Rozella Banquets\\, Rozella Station Road",
-      "DESCRIPTION:Together with their parents\\, Sandaru and Bhashi warmly request the honour of your presence. Reception at 10.00 AM. RSVP: 078 748 3062.",
+      "DESCRIPTION:Together with their parents\\, Sandaru and Bhashi warmly request the honour of your presence. Reception at 10.00 AM. RSVP: 070 594 9450.",
       "END:VEVENT",
       "END:VCALENDAR"
     ].join("\r\n");
