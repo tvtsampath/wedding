@@ -21,7 +21,7 @@
  *  4. Select the `setup` function and click Run. Authorise it.
  *     A Google Sheet named "Sandaru & Bhashi Homecoming Guest List" is created with
  *     Guests, BrideGuests and Settings tabs; its ID is stored in
- *     Script Properties.
+ *     Script Properties. 
  *  5. Deploy > New deployment > type "Web app".
  *       - Description:     Wedding API
  *       - Execute as:      Me
