@@ -1,4 +1,4 @@
-# Dhananjani & Mahesh — Digital Wedding Invitation
+# Bhashi & Sandaru — Digital Wedding Invitation
 
 A floral‑elegant, single‑page digital wedding card with:
 
@@ -19,7 +19,7 @@ A floral‑elegant, single‑page digital wedding card with:
 ```
 index.html            → the invitation card (guests see this)
 admin.html            → groom's private Guest Link Manager
-admin-dhananjani.html → bride's private Guest Link Manager (separate list + login)
+admin-bhashi.html → bride's private Guest Link Manager (separate list + login)
 assets/
   config.js           → API URL + site address (edit this)
   style.css           → card styling (floral theme)
@@ -52,7 +52,7 @@ python -m http.server 8000
 Then open:
 
 - Invitation: <http://localhost:8000/>
-- With a guest: <http://localhost:8000/?g=silva-family>
+- With a guest: <http://localhost:8000/?g=sample-guest>
 - Admin: <http://localhost:8000/admin.html>
 
 > Opening `index.html` by double‑clicking also works, but the personalised guest
@@ -62,9 +62,9 @@ Then open:
 > Tip: add `?skip=1` to any link (e.g. `http://localhost:8000/?skip=1`) to skip the
 > intro video and go straight to the invitation.
 
-**Admin logins:** username + password configured in the Apps Script backend.
-- Groom: <http://localhost:8000/admin.html> (default first-run `admin` / `D&M2026`)
-- Bride: <http://localhost:8000/admin-dhananjani.html> (default first-run `dhananjani` / `Bride2026!`)
+**Admin logins:** the usernames and passwords you set in `apps-script/Code.gs` (never commit real passwords).
+- Groom: <http://localhost:8000/admin.html>
+- Bride: <http://localhost:8000/admin-bhashi.html>
 
 Complete the backend setup below first.
 
@@ -85,11 +85,11 @@ The admin login, guest list and guest lookup all run through a free
    ```js
    // Groom-side admin (admin.html)
    var DEFAULT_ADMIN_USERNAME = 'admin';
-   var DEFAULT_ADMIN_PASSWORD = 'D&M2026';
+   var DEFAULT_ADMIN_PASSWORD = 'choose-a-strong-password';
 
-   // Bride-side admin (admin-dhananjani.html)
-   var DEFAULT_BRIDE_ADMIN_USERNAME = 'dhananjani';
-   var DEFAULT_BRIDE_ADMIN_PASSWORD = 'Bride2026!';
+   // Bride-side admin (admin-bhashi.html)
+   var DEFAULT_BRIDE_ADMIN_USERNAME = 'bhashi';
+   var DEFAULT_BRIDE_ADMIN_PASSWORD = 'choose-another-strong-password';
    ```
 5. Click **Save** (the disk icon).
 
@@ -123,7 +123,7 @@ The admin login, guest list and guest lookup all run through a free
 
 ### Step 5 — Sign in
 1. Open `admin.html` (locally or on your live site) for the groom's list.
-2. Open `admin-dhananjani.html` for the bride's list — a separate login and a
+2. Open `admin-bhashi.html` for the bride's list — a separate login and a
    separate `BrideGuests` sheet tab, so each side manages only their own guests.
 3. Sign in with the username/password from Step 1.
 4. Add guests — they save straight to the Google Sheet.
@@ -198,7 +198,7 @@ You need a free GitHub account: <https://github.com/signup>
    (it must end with a slash) and click **Save**.
 4. Add your guests. The generated links will now use your real address.
 5. For the bride's list, open
-   `https://USERNAME.github.io/wedding/admin-dhananjani.html` and sign in with
+   `https://USERNAME.github.io/wedding/admin-bhashi.html` and sign in with
    the bride credentials. Both pages share the same **Site link**.
 
 ---
@@ -206,7 +206,7 @@ You need a free GitHub account: <https://github.com/signup>
 ## 4. Creating personalised guest links
 
 1. Go to `https://USERNAME.github.io/wedding/admin.html` (groom) or
-   `https://USERNAME.github.io/wedding/admin-dhananjani.html` (bride).
+   `https://USERNAME.github.io/wedding/admin-bhashi.html` (bride).
 2. Fill in the guest:
    - **Salutation** (Mr., Mrs., Mr. & Mrs., Family of, etc.)
    - **Name**
@@ -238,18 +238,18 @@ You can also test without a code using `?to=Mr.%20%26%20Mrs.%20Silva`.
 
 ## 5. WhatsApp RSVP
 
-- Two reply buttons open WhatsApp with the guest’s name and attendance choice
-  pre‑filled: one to **Dhananjani (071 55 34 712)**, one to **Mahesh (071 79 79 436)**.
-- To change the numbers, edit these lines in `assets/app.js`:
+- The reply button opens WhatsApp with the guest’s name and attendance choice
+  pre‑filled, addressed to **078 748 3062** (the number shared by Bhashi & Sandaru).
+- To change the number, edit this line in `assets/app.js`:
 
   ```js
-  var RSVP_WHATSAPP_DHANANJANI = "94715534712"; // Dhananjani
-  var RSVP_WHATSAPP = "94717979436";            // Mahesh
+  var RSVP_WHATSAPP = "94787483062";
   ```
 
-  Use the international format without `+` (e.g. `94717979436`).
+  Use the international format without `+`.
 
-- Update the contact cards and phone links in `index.html` to change the numbers shown.
+- Update the contact card and the WhatsApp/phone links in `index.html` (and the
+  `waLinks` lines in `assets/app.js`) to change the numbers shown.
 
 ---
 
@@ -258,13 +258,13 @@ You can also test without a code using `?to=Mr.%20%26%20Mrs.%20Silva`.
 | What | Where |
 |------|-------|
 | Couple names, date, venue, ceremony text | `index.html` |
-| Countdown date/time | `WEDDING_ISO` in `assets/app.js` (`2026-12-07T08:30:00+05:30`) |
+| Countdown date/time | `WEDDING_ISO` in `assets/app.js` (`2027-01-15T10:00:00+05:30`) |
 | Primary WhatsApp RSVP number | `RSVP_WHATSAPP` in `assets/app.js` |
 | Groom admin username / password | Apps Script backend (`resetAdminCredentials`) or **Account** panel in `admin.html` |
-| Bride admin username / password | Apps Script backend (`resetBrideCredentials`) or **Account** panel in `admin-dhananjani.html` |
+| Bride admin username / password | Apps Script backend (`resetBrideCredentials`) or **Account** panel in `admin-bhashi.html` |
 | API endpoint | `API_URL` in `assets/config.js` |
 | Colours / fonts | `:root` variables at the top of `assets/style.css` |
-| Google Maps location | Search `Tranquil Hotel` links in `index.html` |
+| Google Maps location | Search `maps.app.goo.gl` links in `index.html` |
 | Guest lists | Admin pages (groom → `Guests` tab, bride → `BrideGuests` tab) |
 | Intro video | Replace `Videos/invitation-intro.mp4` (H.264 MP4; portrait or landscape) |
 
@@ -308,5 +308,6 @@ You are not locked in. The same files work on:
 
 The guest list lives in Google Sheets, so the host only serves static files.
 Any of the hosts above works with the same `assets/config.js` API URL.
-#   w e d d i n g  
+#   w e d d i n g 
+ 
  

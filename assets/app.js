@@ -1,5 +1,5 @@
 /* =========================================================
-   Dhananjani & Mahesh — Wedding Invitation
+   Bhashi & Sandaru — Wedding Invitation
    Interactions: intro, language switch (EN / Sinhala),
    guest personalisation, countdown, calendar file,
    WhatsApp RSVP, scroll reveals, heart rain.
@@ -8,22 +8,21 @@
 (function () {
   "use strict";
 
-  var WEDDING_ISO = "2026-12-07T08:30:00+05:30";
-  var RSVP_WHATSAPP = "94717979436"; // Mahesh — primary RSVP number
-  var RSVP_WHATSAPP_DHANANJANI = "94715534712"; // Dhananjani
+  var WEDDING_ISO = "2027-01-15T10:00:00+05:30";
+  var RSVP_WHATSAPP = "94787483062"; // Bhashi & Sandaru — RSVP number
   var API_URL = String((window.DM_CONFIG && window.DM_CONFIG.API_URL) || "").trim();
 
   /* ---------- Translations ---------- */
   var I18N = {
     en: {
-      bride: "Dhananjani",
-      groom: "Mahesh",
+      bride: "Bhashi",
+      groom: "Sandaru",
       introTogether: "Together with our families",
       openInvite: "Open Invitation",
       tapSeal: "Tap to break the seal",
       heroEyebrow: "The Wedding Celebration of",
-      heroDate: "Monday · 07 December 2026",
-      heroPlace: "Tranquil Hotel · Naranwala, Waliweriya",
+      heroDate: "Friday · 15 January 2027",
+      heroPlace: "Rozella Banquets · Rozella Station Road",
       guestLine: "You are warmly invited to share in our joy.",
       navAria: "Invitation sections",
       navHome: "Home",
@@ -37,31 +36,31 @@
       hours: "Hours",
       minutes: "Minutes",
       seconds: "Seconds",
-      countNote: "Until Monday, 7 December 2026",
+      countNote: "Until Friday, 15 January 2027",
       countToday: "Today is the day — we cannot wait to celebrate with you!",
       togetherParents: "Together with their parents",
       inviteText: "warmly request the honour of your presence<br />to celebrate their wedding on",
-      weddingDate: "Monday, 07 December 2026",
-      weddingTime: "08.30 AM – 04.00 PM",
-      weddingVenue: "Tranquil Hotel<br />Naranwala, Waliweriya",
-      poruwa: "Poruwa ceremony at 09.48 AM",
+      weddingDate: "Friday, 15 January 2027",
+      weddingTime: "10.00 AM onwards",
+      weddingVenue: "Rozella Banquets<br />Rozella Station Road",
+      poruwa: "Poruwa ceremony at 10.07 AM",
       detailsLabel: "The Celebration",
       detailsTitle: "Order of the day",
-      monday: "Monday",
-      dateShort: "07 December 2026",
-      detail1Text: "The wedding celebration begins at 08.30 AM and continues until 04.00 PM.",
+      monday: "Friday",
+      dateShort: "15 January 2027",
+      detail1Text: "The wedding celebration begins with the reception at 10.00 AM.",
       poruwaTitle: "Poruwa Ceremony",
-      detail2Text: "The traditional Poruwa ceremony will be held from 09.48 AM to 10.24 AM.",
-      lunchTitle: "Lunch Buffet",
-      lunchText: "The lunch buffet opens at 12.15 PM.",
+      detail2Text: "The traditional Poruwa ceremony will begin at 10.07 AM.",
+      lunchTitle: "Reception",
+      lunchText: "Guests are welcomed at Rozella Banquets from 10.00 AM.",
       venueKicker: "The Venue",
-      venueName: "Tranquil Hotel",
-      detail3Text: "Naranwala, Waliweriya. We look forward to celebrating with you there.",
+      venueName: "Rozella Banquets",
+      detail3Text: "Rozella Station Road. We look forward to celebrating with you there.",
       addCalendar: "Add to Calendar",
       openMaps: "Open in Maps",
       venueLabel: "Where we celebrate",
       venueTitle: "The Venue",
-      venueAddress: "Naranwala, Waliweriya",
+      venueAddress: "Rozella Station Road",
       momentsLabel: "Our moments",
       momentsTitle: "Little memories",
       rsvpLabel: "Kindly reply",
@@ -72,31 +71,28 @@
       willAttend: "Will you attend?",
       joyfully: "Joyfully accepts",
       regretfully: "Regretfully declines",
-      sendDhananjani: "Send reply to Dhananjani via WhatsApp",
-      sendMahesh: "Send reply to Mahesh via WhatsApp",
+      sendRsvp: "Send reply via WhatsApp",
       formNote: "Your reply will open in WhatsApp so you can send it directly to us.",
       rsvpContact: "RSVP & Contact",
-      personMahesh: "Mahesh",
-      personDhananjani: "Dhananjani",
-      waMahesh: "WhatsApp Mahesh",
-      waDhananjani: "WhatsApp Dhananjani",
+      personBoth: "Bhashi & Sandaru",
+      waBoth: "WhatsApp us",
       saveDate: "Save the date",
       sealed: "Sealed with love.",
       scrollAria: "Scroll to countdown",
       langAria: "Language",
       musicMute: "Mute music",
       musicPlay: "Play music",
-      pageTitle: "Dhananjani & Mahesh · Wedding Invitation"
+      pageTitle: "Bhashi & Sandaru · Wedding Invitation"
     },
     si: {
-      bride: "ධනංජනී",
-      groom: "මහේෂ්",
+      bride: "භාෂි",
+      groom: "සඳරු",
       introTogether: "අපගේ පවුල් සමඟ",
       openInvite: "ආරාධනය විවෘත කරන්න",
       tapSeal: "මුද්‍රාව බිඳීමට තට්ටු කරන්න",
       heroEyebrow: "විවාහ මංගලෝත්සවය",
-      heroDate: "සඳුදා · 2026 දෙසැම්බර් 07",
-      heroPlace: "ට්‍රැන්ක්විල් හෝටලය · නාරන්වල, වලිවේරිය",
+      heroDate: "සිකුරාදා · 2027 ජනවාරි 15",
+      heroPlace: "රොසෙල්ලා බැන්ක්වෙට්ස් · රොසෙල්ලා ස්ටේෂන් පාර",
       guestLine: "අපගේ සතුටට ඔබත් සහභාගී වන ලෙස ආදරයෙන් ආරාධනා කරමු.",
       navAria: "ආරාධනා කොටස්",
       navHome: "මුල් පිටුව",
@@ -110,31 +106,31 @@
       hours: "පැය",
       minutes: "මිනිත්තු",
       seconds: "තත්පර",
-      countNote: "2026 දෙසැම්බර් 07 සඳුදා දක්වා",
+      countNote: "2027 ජනවාරි 15 සිකුරාදා දක්වා",
       countToday: "අද එම දිනයයි — ඔබ සමඟ සමරන්න අපි බලා සිටිමු!",
       togetherParents: "ඔවුන්ගේ දෙමාපියන් සමඟ",
       inviteText: "ඔබගේ සහභාගීත්වය ඇතිව අපගේ විවාහ මංගල්‍යය<br />සමරන ලෙස ඉතා ගෞරවයෙන් ඉල්ලා සිටිමු",
-      weddingDate: "සඳුදා, 2026 දෙසැම්බර් 07",
-      weddingTime: "පෙ.ව. 08.30 – ප.ව. 04.00",
-      weddingVenue: "ට්‍රැන්ක්විල් හෝටලය<br />නාරන්වල, වලිවේරිය",
-      poruwa: "පොරුවා මංගල්‍යය පෙ.ව. 09.48 ට",
+      weddingDate: "සිකුරාදා, 2027 ජනවාරි 15",
+      weddingTime: "පෙ.ව. 10.00 සිට",
+      weddingVenue: "රොසෙල්ලා බැන්ක්වෙට්ස්<br />රොසෙල්ලා ස්ටේෂන් පාර",
+      poruwa: "පොරුවා මංගල්‍යය පෙ.ව. 10.07 ට",
       detailsLabel: "මංගලෝත්සවය",
       detailsTitle: "දින වැඩසටහන",
-      monday: "සඳුදා",
-      dateShort: "2026 දෙසැම්බර් 07",
-      detail1Text: "විවාහ මංගලෝත්සවය පෙ.ව. 08.30 ට ආරම්භ වී ප.ව. 04.00 දක්වා පැවැත්වේ.",
+      monday: "සිකුරාදා",
+      dateShort: "2027 ජනවාරි 15",
+      detail1Text: "විවාහ මංගලෝත්සවය පෙ.ව. 10.00 ට පිළිගැනීමෙන් ආරම්භ වේ.",
       poruwaTitle: "පොරුවා මංගල්‍යය",
-      detail2Text: "සාම්ප්‍රදායික පොරුවා මංගල්‍යය පෙ.ව. 09.48 සිට පෙ.ව. 10.24 දක්වා පැවැත්වේ.",
-      lunchTitle: "දහවල් භෝජන සංග්‍රහය",
-      lunchText: "දහවල් භෝජන සංග්‍රහය ප.ව. 12.15 ට ආරම්භ වේ.",
+      detail2Text: "සාම්ප්‍රදායික පොරුවා මංගල්‍යය පෙ.ව. 10.07 ට ආරම්භ වේ.",
+      lunchTitle: "පිළිගැනීම",
+      lunchText: "අමුත්තන් පෙ.ව. 10.00 සිට රොසෙල්ලා බැන්ක්වෙට්ස් හිදී පිළිගනු ලැබේ.",
       venueKicker: "ස්ථානය",
-      venueName: "ට්‍රැන්ක්විල් හෝටලය",
-      detail3Text: "නාරන්වල, වලිවේරිය. ඔබ සමඟ එහිදී සමරන්න අපි බලා සිටිමු.",
+      venueName: "රොසෙල්ලා බැන්ක්වෙට්ස්",
+      detail3Text: "රොසෙල්ලා ස්ටේෂන් පාර. ඔබ සමඟ එහිදී සමරන්න අපි බලා සිටිමු.",
       addCalendar: "දින දර්ශනයට එක් කරන්න",
       openMaps: "සිතියමේ විවෘත කරන්න",
       venueLabel: "අපි සමරන ස්ථානය",
       venueTitle: "ස්ථානය",
-      venueAddress: "නාරන්වල, වලිවේරිය",
+      venueAddress: "රොසෙල්ලා ස්ටේෂන් පාර",
       momentsLabel: "අපගේ මොහොතවල්",
       momentsTitle: "අපගේ මතක සටහන්",
       rsvpLabel: "කරුණාකර පිළිතුරු දෙන්න",
@@ -145,21 +141,18 @@
       willAttend: "ඔබ සහභාගී වේද?",
       joyfully: "සතුටින් සහභාගී වෙමි",
       regretfully: "කණගාටුවෙන් වැළකී සිටිමි",
-      sendDhananjani: "ධනංජනීට WhatsApp හරහා පිළිතුරු යවන්න",
-      sendMahesh: "මහේෂ්ට WhatsApp හරහා පිළිතුරු යවන්න",
+      sendRsvp: "WhatsApp හරහා පිළිතුරු යවන්න",
       formNote: "ඔබගේ පිළිතුර WhatsApp හි විවෘත වන අතර, එය අපට සෘජුවම යැවිය හැක.",
       rsvpContact: "පිළිතුරු සහ සම්බන්ධතා",
-      personMahesh: "මහේෂ්",
-      personDhananjani: "ධනංජනී",
-      waMahesh: "WhatsApp මහේෂ්",
-      waDhananjani: "WhatsApp ධනංජනී",
+      personBoth: "භාෂි සහ සඳරු",
+      waBoth: "WhatsApp කරන්න",
       saveDate: "දිනය මතක තබාගන්න",
       sealed: "ආදරයෙන් මුද්‍රා තබන ලදී.",
       scrollAria: "ගණන් කිරීමට පහළට අනුචලනය කරන්න",
       langAria: "භාෂාව",
       musicMute: "සංගීතය නිහඬ කරන්න",
       musicPlay: "සංගීතය වාදනය කරන්න",
-      pageTitle: "ධනංජනී සහ මහේෂ් · විවාහ ආරාධනය"
+      pageTitle: "භාෂි සහ සඳරු · විවාහ ආරාධනය"
     }
   };
 
@@ -256,9 +249,8 @@
     });
 
     var waLinks = document.querySelectorAll(".contact-wa a");
-    if (waLinks.length >= 2) {
-      waLinks[0].href = "https://wa.me/94717979436?text=" + encodeURIComponent(waHello(t("personMahesh")));
-      waLinks[1].href = "https://wa.me/94715534712?text=" + encodeURIComponent(waHello(t("personDhananjani")));
+    if (waLinks.length >= 1) {
+      waLinks[0].href = "https://wa.me/94787483062?text=" + encodeURIComponent(waHello(t("personBoth")));
     }
 
     document.title = t("pageTitle");
@@ -508,7 +500,7 @@
     return [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Dhananjani and Mahesh//Wedding//EN",
+      "PRODID:-//Bhashi and Sandaru//Wedding//EN",
       "CALSCALE:GREGORIAN",
       "BEGIN:VTIMEZONE",
       "TZID:Asia/Colombo",
@@ -520,13 +512,13 @@
       "END:STANDARD",
       "END:VTIMEZONE",
       "BEGIN:VEVENT",
-      "UID:dhananjani-mahesh-wedding-20261207@invitation",
+      "UID:bhashi-sandaru-wedding-20270115@invitation",
       "DTSTAMP:" + stamp,
-      "DTSTART;TZID=Asia/Colombo:20261207T083000",
-      "DTEND;TZID=Asia/Colombo:20261207T160000",
-      "SUMMARY:Wedding of Dhananjani & Mahesh",
-      "LOCATION:Tranquil Hotel\\, Naranwala\\, Waliweriya",
-      "DESCRIPTION:Together with their parents\\, Dhananjani and Mahesh warmly request the honour of your presence. Poruwa ceremony at 09.48 AM. RSVP: Mahesh 071 79 79 436 / Dhananjani 071 55 34 712.",
+      "DTSTART;TZID=Asia/Colombo:20270115T100000",
+      "DTEND;TZID=Asia/Colombo:20270115T150000",
+      "SUMMARY:Wedding of Bhashi & Sandaru",
+      "LOCATION:Rozella Banquets\\, Rozella Station Road",
+      "DESCRIPTION:Together with their parents\\, Bhashi and Sandaru warmly request the honour of your presence. Reception at 10.00 AM. Poruwa ceremony at 10.07 AM. RSVP: 078 748 3062.",
       "END:VEVENT",
       "END:VCALENDAR"
     ].join("\r\n");
@@ -538,7 +530,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "dhananjani-mahesh-wedding.ics";
+      a.download = "bhashi-sandaru-wedding.ics";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -554,21 +546,20 @@
       var name = (nameInput && nameInput.value.trim()) || guestDisplay || (currentLang === "si" ? "අමුත්තෙක්" : "A guest");
       var attendInput = form.querySelector('input[name="attend"]:checked');
       var attend = attendInput ? attendInput.value : "joyfully accept";
-      var recipient = event.submitter ? event.submitter.value : "mahesh";
-      var phone = recipient === "dhananjani" ? RSVP_WHATSAPP_DHANANJANI : RSVP_WHATSAPP;
+      var phone = RSVP_WHATSAPP;
       var message;
 
       if (currentLang === "si") {
         message =
           "ආයුබෝවන්, මම " + name + ". " +
-          "ධනංජනී සහ මහේෂ් ගේ විවාහ මංගල්‍යයට මගේ ආරාධනය " +
+          "භාෂි සහ සඳරු ගේ විවාහ මංගල්‍යයට මගේ ආරාධනය " +
           (attend === "joyfully accept" ? "සතුටින් පිළිගනිමි" : "කණගාටුවෙන් ප්‍රතික්ෂේප කරමි") +
-          ". 2026 දෙසැම්බර් 07 සඳුදා, ට්‍රැන්ක්විල් හෝටලය, නාරන්වල, වලිවේරිය.";
+          ". 2027 ජනවාරි 15 සිකුරාදා, රොසෙල්ලා බැන්ක්වෙට්ස්, රොසෙල්ලා ස්ටේෂන් පාර.";
       } else {
         message =
           "Hello, this is " + name + ". " +
-          "I " + attend + " the invitation to the wedding of Dhananjani & Mahesh " +
-          "on Monday, 07 December 2026 at Tranquil Hotel, Naranwala, Waliweriya.";
+          "I " + attend + " the invitation to the wedding of Bhashi & Sandaru " +
+          "on Friday, 15 January 2027 at Rozella Banquets, Rozella Station Road.";
       }
 
       var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);

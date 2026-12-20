@@ -1,12 +1,12 @@
 /**
  * ============================================================
- *  Dhananjani & Mahesh — Wedding Guest API (Google Apps Script)
+ *  Bhashi & Sandaru — Wedding Guest API (Google Apps Script)
  * ============================================================
  *
  *  What this does
  *  - Stores the guest lists in two tabs of one Google Sheet:
  *      Guests       -> groom's list (admin.html)
- *      BrideGuests  -> bride's list (admin-dhananjani.html)
+ *      BrideGuests  -> bride's list (admin-bhashi.html)
  *  - Public read endpoint so the invitation can greet a guest by
  *    their personal link (?g=CODE). Searches both tabs. Supports
  *    JSONP, so it works even when cross-origin fetch is blocked.
@@ -19,7 +19,7 @@
  *  2. Delete the default code, paste this whole file, then save.
  *  3. Change the DEFAULT_* credentials below (groom + bride).
  *  4. Select the `setup` function and click Run. Authorise it.
- *     A Google Sheet named "D&M Wedding Guest List" is created with
+ *     A Google Sheet named "Bhashi & Sandaru Wedding Guest List" is created with
  *     Guests, BrideGuests and Settings tabs; its ID is stored in
  *     Script Properties.
  *  5. Deploy > New deployment > type "Web app".
@@ -42,7 +42,7 @@
 
 /* ----------------------- Configuration ----------------------- */
 
-var SPREADSHEET_NAME = 'D&M Wedding Guest List';
+var SPREADSHEET_NAME = 'Bhashi & Sandaru Wedding Guest List';
 var GUESTS_SHEET = 'Guests';
 var BRIDE_GUESTS_SHEET = 'BrideGuests';
 var SETTINGS_SHEET = 'Settings';
@@ -51,18 +51,18 @@ var SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 
 // Groom-side admin account. Used by setup() the very first time only.
 var DEFAULT_ADMIN_USERNAME = 'admin';
-var DEFAULT_ADMIN_PASSWORD = 'D&M2026';
+var DEFAULT_ADMIN_PASSWORD = 'CHANGE-ME-groom-password';
 
 // Bride-side admin account. Used by setup() the very first time only.
-var DEFAULT_BRIDE_ADMIN_USERNAME = 'dhananjani';
-var DEFAULT_BRIDE_ADMIN_PASSWORD = 'Bride2026!';
+var DEFAULT_BRIDE_ADMIN_USERNAME = 'bhashi';
+var DEFAULT_BRIDE_ADMIN_PASSWORD = 'CHANGE-ME-bride-password';
 
 // Used by resetAdminCredentials() when you run it from the editor.
 var NEW_ADMIN_USERNAME = 'admin';
 var NEW_ADMIN_PASSWORD = 'ChangeMe123!';
 
 // Used by resetBrideCredentials() when you run it from the editor.
-var NEW_BRIDE_ADMIN_USERNAME = 'dhananjani';
+var NEW_BRIDE_ADMIN_USERNAME = 'bhashi';
 var NEW_BRIDE_ADMIN_PASSWORD = 'ChangeMe123!';
 
 var PROP = PropertiesService.getScriptProperties();

@@ -1,21 +1,14 @@
 {
   "couple": {
-    "bride": "Dhananjani",
-    "groom": "Mahesh"
+    "bride": "Bhashi",
+    "groom": "Sandaru"
   },
   "guests": [
     {
-      "slug": "silva-family",
-      "salutation": "Mr. & Mrs.",
-      "name": "Silva",
-      "display": "Mr. & Mrs. Silva",
-      "phone": ""
-    },
-    {
-      "slug": "janaka-72lt",
+      "slug": "sample-guest",
       "salutation": "",
-      "name": "Janaka",
-      "display": "Janaka",
+      "name": "Sample Guest",
+      "display": "Sample Guest",
       "phone": ""
     }
   ]

@@ -17,7 +17,7 @@
   var TOKEN_KEY = "dm_admin_token_" + ROLE;
   var USER_KEY = "dm_admin_user_" + ROLE;
   var BASE_KEY = "dm_wedding_base";
-  var COUPLE = { bride: "Dhananjani", groom: "Mahesh" };
+  var COUPLE = { bride: "Bhashi", groom: "Sandaru" };
 
   var state = {
     guests: [],
@@ -93,8 +93,8 @@
     var link = buildLink(guest.slug);
     var text =
       "Dear " + guest.display + ",\n\n" +
-      "You are warmly invited to the wedding of Dhananjani & Mahesh.\n" +
-      "Monday, 07 December 2026 · Tranquil Hotel, Naranwala, Waliweriya.\n\n" +
+      "You are warmly invited to the wedding of Bhashi & Sandaru.\n" +
+      "Friday, 15 January 2027 · Rozella Banquets, Rozella Station Road.\n\n" +
       "View your personal invitation:\n" + link;
     var num = waNumber(guest.phone);
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
