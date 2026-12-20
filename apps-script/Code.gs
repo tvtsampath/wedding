@@ -51,11 +51,11 @@ var SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 
 // Groom-side admin account. Used by setup() the very first time only.
 var DEFAULT_ADMIN_USERNAME = 'admin';
-var DEFAULT_ADMIN_PASSWORD = 'CHANGE-ME-groom-password';
+var DEFAULT_ADMIN_PASSWORD = 'admin@#65610';
 
 // Bride-side admin account. Used by setup() the very first time only.
 var DEFAULT_BRIDE_ADMIN_USERNAME = 'bhashi';
-var DEFAULT_BRIDE_ADMIN_PASSWORD = 'CHANGE-ME-bride-password';
+var DEFAULT_BRIDE_ADMIN_PASSWORD = 'admin@#65610';
 
 // Used by resetAdminCredentials() when you run it from the editor.
 var NEW_ADMIN_USERNAME = 'admin';
