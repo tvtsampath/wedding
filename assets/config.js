@@ -10,7 +10,7 @@
 
 window.DM_CONFIG = {
   // e.g. "https://script.google.com/macros/s/AKfy.../exec"
-  API_URL: "https://script.google.com/macros/s/AKfycbzt6FWWP2Gn4Gk3jTMDcj8zTkQFPmwuEFJzLKbZRDREZBQN8KjFd2MK89BcfPGN9jw6ag/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbxyVpaaJcl_fZIcwoQSk34tJ0tgoqSM7-9VMDaiWFS0IGr6oSHcZZAskAwT5GC7HgOiyA/exec",
 
   // e.g. "https://username.github.io/wedding/"
   SITE_BASE: "https://tvtsampath.github.io/wedding/"
